@@ -1,0 +1,6 @@
+{
+  "name": "Goldline Support",
+  "description": "Enterprise support and quotation management portal for Goldline Executive Travel staff.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Movement": {
+      "title": "Movement",
+      "description": "A single trip leg within a multi-movement quotation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "outbound": {
+          "type": "object",
+          "properties": {
+            "time": { "type": "string" },
+            "pickup": { "type": "string" },
+            "destination": { "type": "string" }
+          }
+        },
+        "returnRequired": { "type": "boolean" },
+        "return": {
+          "type": "object",
+          "properties": {
+            "time": { "type": "string" },
+            "pickup": { "type": "string" },
+            "destination": { "type": "string" }
+          }
+        },
+        "vehicleCapacity": { "type": "string" },
+        "vehicleQuantity": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Represents a travel quotation with multiple movements.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "reference": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "movements": {
+          "type": "array",
+          "items": { "$ref": "#/entities/Movement" }
+        },
+        "passengers": { "type": "number" },
+        "wheelchairs": { "type": "number" },
+        "extraLuggage": { "type": "string" },
+        "additionalNotes": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "internalNotes": { "type": "string" },
+        "status": { "type": "string", "enum": ["Draft", "Sent", "Confirmed", "Cancelled"] },
+        "createdByEmail": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reference", "movements"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Represents a staff member in the Goldline Support portal.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "isBanned": { "type": "boolean" },
+        "isOnline": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "displayName"]
+    }
+  },
+  "firestore": {
+    "/quotations/{quotationId}": {
+      "schema": "Quotation",
+      "description": "Collection of quotations"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Store of portal user profiles"
+    }
+  }
+}
